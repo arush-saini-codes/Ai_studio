@@ -1,0 +1,85 @@
+# Environments
+.env
+venv/
+venv_musetalk/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Logs and databases
+*.log
+*.sqlite
+*.db
+
+# Temporary and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+temp/
+tmp/
+scratch/
+
+# Outputs and Cache
+output/
+cache/
+pipeline_output/
+legacy_v1/output/
+legacy_v1/pipeline_output/
+
+# Media Files (allow via exceptions if needed)
+*.mp4
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.avi
+*.mkv
+
+# Exceptions for gitkeep files
+!*/.gitkeep
+
+# Ignore private assets explicitly (even if media files are ignored generally)
+assets/avatar_base/my_face.jpg
+assets/voice_reference/my_voice.wav
+
+# Models and Datasets
+models/
+dataset/
+*.pth
+*.gguf
+*.bin
+*.onnx
+*.pt
+unsloth_compiled_cache/
+
+# Embedded Repositories
+MuseTalk_v15/
+Real-ESRGAN/
