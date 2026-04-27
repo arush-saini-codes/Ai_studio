@@ -155,3 +155,16 @@ CodeFormer/
 LatentSync/
 Wan2.1/
 HunyuanVideo*/
+# Extra local / old experiment files
+legacy_v1/
+old_avatar/
+script_model/
+script_model_merged/
+debug.txt
+traceback.txt
+
+# Optional local model/conversion experiments
+Modelfile
+convert_hf_to_gguf.py
+download_models.py
+test_imports.py
