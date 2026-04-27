@@ -1,11 +1,25 @@
-# Environments
+# =========================
+# Environments / secrets
+# =========================
 .env
+.env.*
+!.env.example
 venv/
 venv_musetalk/
 .venv/
 env/
+ENV/
 
+# API keys / credentials
+*.key
+*.pem
+*.p12
+credentials/
+secrets/
+
+# =========================
 # Python
+# =========================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -28,13 +42,26 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 
-# Logs and databases
+# =========================
+# Logs / databases / temp
+# =========================
 *.log
 *.sqlite
 *.db
+*.db-journal
+temp/
+tmp/
+scratch/
+logs/
 
-# Temporary and editor files
+# =========================
+# Editor / OS
+# =========================
 .idea/
 .vscode/
 *.swp
@@ -42,44 +69,89 @@ MANIFEST
 *~
 .DS_Store
 Thumbs.db
-temp/
-tmp/
-scratch/
 
-# Outputs and Cache
+# =========================
+# Outputs and cache
+# =========================
 output/
 cache/
 pipeline_output/
+runs/
+drafts/
+exports/
 legacy_v1/output/
 legacy_v1/pipeline_output/
 
-# Media Files (allow via exceptions if needed)
+# =========================
+# Media files
+# =========================
 *.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
 *.wav
 *.mp3
+*.flac
+*.m4a
 *.png
 *.jpg
 *.jpeg
-*.avi
-*.mkv
+*.webp
+*.gif
 
-# Exceptions for gitkeep files
+# Allow folder placeholders
 !*/.gitkeep
 
-# Ignore private assets explicitly (even if media files are ignored generally)
-assets/avatar_base/my_face.jpg
-assets/voice_reference/my_voice.wav
+# =========================
+# Private assets
+# =========================
+assets/avatar_base/*
+!assets/avatar_base/.gitkeep
 
-# Models and Datasets
+assets/voice_reference/*
+!assets/voice_reference/.gitkeep
+
+assets/music/*
+!assets/music/.gitkeep
+
+assets/sfx/*
+!assets/sfx/.gitkeep
+
+assets/fonts/*
+!assets/fonts/.gitkeep
+
+assets/overlays/*
+!assets/overlays/.gitkeep
+
+# =========================
+# Models / checkpoints
+# =========================
 models/
-dataset/
 *.pth
+*.pt
+*.ckpt
+*.safetensors
 *.gguf
 *.bin
 *.onnx
-*.pt
+*.engine
+*.pkl
+*.tflite
 unsloth_compiled_cache/
 
-# Embedded Repositories
+# =========================
+# Dataset
+# =========================
+dataset/
+
+# =========================
+# Embedded / external repositories
+# =========================
 MuseTalk_v15/
 Real-ESRGAN/
+GFPGAN/
+CodeFormer/
+LatentSync/
+Wan2.1/
+HunyuanVideo*/
