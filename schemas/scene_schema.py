@@ -5,13 +5,14 @@ from typing import List, Optional
 class Scene:
     scene_id: int
     section: str
-    visual_type: str # avatar, stock_video, stock_image, ai_image, ai_video, text_card
-    narration: str
-    image_prompt: Optional[str] = None
-    negative_prompt: Optional[str] = None
-    camera: str = "static"
-    emotion: str = "neutral"
-    duration: float = 2.0
+    text: str
+    duration: float
+    emotion: str
+    visual_type: str = "text_card"
+    asset_query: str = ""
+    generation_prompt: str = ""
+    camera_effect: str = "static"
+    caption_style: str = "default"
     
     # Rendered asset paths
     audio_path: Optional[str] = None
@@ -21,13 +22,14 @@ class Scene:
         return {
             "scene_id": self.scene_id,
             "section": self.section,
-            "visual_type": self.visual_type,
-            "narration": self.narration,
-            "image_prompt": self.image_prompt,
-            "negative_prompt": self.negative_prompt,
-            "camera": self.camera,
-            "emotion": self.emotion,
+            "text": self.text,
             "duration": self.duration,
+            "emotion": self.emotion,
+            "visual_type": self.visual_type,
+            "asset_query": self.asset_query,
+            "generation_prompt": self.generation_prompt,
+            "camera_effect": self.camera_effect,
+            "caption_style": self.caption_style,
             "audio_path": self.audio_path,
             "visual_path": self.visual_path
         }

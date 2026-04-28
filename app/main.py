@@ -16,12 +16,23 @@ def main():
     if args.dry_run:
         logger.info("Starting DRY RUN...")
         # Validate directories
-        dirs = [Config.CACHE_DIR, Config.OUTPUT_DIR, Config.ASSETS_DIR]
+        dirs = [Config.CACHE_DIR, Config.OUTPUT_DIR, Config.ASSETS_DIR, 
+                os.path.join(Config.OUTPUT_DIR, "drafts"), 
+                os.path.join(Config.OUTPUT_DIR, "reports"),
+                os.path.join(Config.OUTPUT_DIR, "drafts", "audio"),
+                os.path.join(Config.OUTPUT_DIR, "drafts", "visuals")]
         for d in dirs:
             if not os.path.exists(d):
                 logger.warning(f"Directory {d} does not exist. It will be created during a normal run.")
             else:
                 logger.info(f"Directory {d} OK.")
+        
+        # Check providers
+        if os.getenv("GROQ_API_KEY"):
+            logger.info("Provider: Groq API Key found.")
+        else:
+            logger.warning("Provider: Groq API Key missing. Will use fallback.")
+        
         logger.info(f"Loaded config: COST_MODE={Config.COST_MODE}, QUALITY_MODE={Config.QUALITY_MODE}")
         logger.info("DRY RUN completed successfully.")
         sys.exit(0)

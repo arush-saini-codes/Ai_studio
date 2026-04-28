@@ -1,6 +1,8 @@
+import os
+from PIL import Image, ImageDraw, ImageFont
 from schemas.scene_schema import ScenePlan, Scene
 from app.logging_config import setup_logging
-import hashlib
+from app.config import Config
 
 logger = setup_logging()
 
@@ -8,42 +10,61 @@ class AssetPipeline:
     def __init__(self):
         pass
 
-    def get_cache_key(self, scene: Scene, provider_name: str) -> str:
-        data = f"{scene.narration}_{scene.image_prompt}_{provider_name}"
-        return hashlib.md5(data.encode('utf-8')).hexdigest()
-
-    def process_scene_decision(self, scene: Scene) -> str:
-        """
-        Scene Decision Engine:
-        Priority:
-        1. avatar only for hook/reaction/twist/payoff;
-        2. stock assets first for realism;
-        3. AI image/video only when stock does not match;
-        4. text card only for dramatic emphasis.
-        """
-        if scene.section in ["hook", "reaction", "twist", "payoff"]:
-            return "avatar"
+    def run(self, plan: ScenePlan, quality) -> ScenePlan:
+        logger.info("Generating text-card visuals using PIL...")
+        visuals_dir = os.path.join(Config.OUTPUT_DIR, "drafts", "visuals")
+        os.makedirs(visuals_dir, exist_ok=True)
         
-        # In a real implementation, we would query the stock API here
-        # to see if a match exists. For the engine logic:
-        stock_match_found = True # Placeholder
-        if stock_match_found:
-            return "stock_video" # Or stock_image
-            
-        ai_match_needed = True # Placeholder
-        if ai_match_needed:
-            return "ai_image" # Or ai_video
-            
-        return "text_card"
-
-    def run(self, plan: ScenePlan):
-        logger.info("Running Asset Pipeline with Scene Decision Engine...")
         for scene in plan.scenes:
-            visual_choice = self.process_scene_decision(scene)
-            scene.visual_type = visual_choice
-            logger.info(f"Scene {scene.scene_id} ({scene.section}) assigned visual type: {visual_choice}")
-            
-            # TODO: Call actual providers to generate/fetch assets based on visual_choice
-            # Check cache using self.get_cache_key(scene, "provider_name") before generating
-            
+            output_file = os.path.join(visuals_dir, f"scene_{scene.scene_id}.png")
+            try:
+                self._generate_text_card(scene, output_file)
+                scene.visual_path = output_file
+                quality.log_file(output_file)
+                quality.log_provider("pillow")
+            except Exception as e:
+                logger.error(f"Text-card generation failed for scene {scene.scene_id}: {e}")
+                quality.log_failure(f"visual_scene_{scene.scene_id}", str(e))
+                
         return plan
+
+    def _generate_text_card(self, scene: Scene, output_path: str):
+        # 1080x1920 vertical format
+        width, height = 1080, 1920
+        background_color = (20, 20, 30) # Dark cinematic blue-black
+        
+        img = Image.new('RGB', (width, height), color=background_color)
+        draw = ImageDraw.Draw(img)
+        
+        # Draw section title at top
+        try:
+            # Try to use a default system font
+            font_title = ImageFont.truetype("arial.ttf", 60)
+            font_text = ImageFont.truetype("arial.ttf", 80)
+        except:
+            font_title = ImageFont.load_default()
+            font_text = ImageFont.load_default()
+            
+        # Title
+        title_text = scene.section.upper()
+        draw.text((width/2, 200), title_text, fill=(200, 200, 255), font=font_title, anchor="mm")
+        
+        # Main text wrapping
+        words = scene.text.split()
+        lines = []
+        current_line = []
+        for word in words:
+            current_line.append(word)
+            # Simple wrapping logic
+            if len(" ".join(current_line)) > 20:
+                lines.append(" ".join(current_line))
+                current_line = []
+        if current_line:
+            lines.append(" ".join(current_line))
+            
+        y_text = height / 2 - (len(lines) * 45)
+        for line in lines:
+            draw.text((width/2, y_text), line, fill=(255, 255, 255), font=font_text, anchor="mm")
+            y_text += 100
+            
+        img.save(output_path)

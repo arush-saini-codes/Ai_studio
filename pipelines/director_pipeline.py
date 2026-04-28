@@ -10,13 +10,21 @@ class DirectorPipeline:
 
     def run(self, story: Story) -> ScenePlan:
         logger.info(f"Planning scenes for story: {story.title}")
-        # Break story into scenes
-        plan = ScenePlan(
+        
+        scenes = [
+            Scene(scene_id=1, section="hook", text=story.hook, duration=5.0, emotion="curious"),
+            Scene(scene_id=2, section="setup", text=story.setup, duration=8.0, emotion="neutral"),
+            Scene(scene_id=3, section="build", text=story.build, duration=10.0, emotion="suspense"),
+            Scene(scene_id=4, section="reveal", text=story.reveal, duration=8.0, emotion="shock"),
+            Scene(scene_id=5, section="payoff", text=story.payoff, duration=7.0, emotion="relief"),
+            Scene(scene_id=6, section="cta", text=story.cta, duration=5.0, emotion="happy")
+        ]
+        
+        total_duration = sum(s.duration for s in scenes)
+        
+        return ScenePlan(
             title=story.title,
-            total_scenes=1,
-            total_duration=10.0,
-            scenes=[
-                Scene(scene_id=1, section="hook", visual_type="avatar", narration=story.hook)
-            ]
+            total_scenes=len(scenes),
+            total_duration=total_duration,
+            scenes=scenes
         )
-        return plan
